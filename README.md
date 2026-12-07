@@ -42,17 +42,22 @@ Be patient: it can take days or weeks. Short, happy practice sessions work best.
 
 Real screenshots from an iPad (simulator), iPad turned sideways:
 
-**Main screen (TALK)**
+**Main screen (TALK)**, with the TRAINING button switched on
 
-<img src="screenshots/1-main-screen.png" alt="Main screen with the TALK button" width="600">
+<img src="screenshots/1-main-screen.png" alt="Main screen with the TALK and TRAINING buttons" width="600">
 
 **YES / NO**
 
 <img src="screenshots/2-yes-no.png" alt="YES and NO buttons with EXIT" width="600">
 
-**Settings (for the family)**
+**Opening Settings (for the family)**: tap the grey Settings (bottom right), then the blue
+Open Settings (bottom left) within 5 seconds
 
-<img src="screenshots/3-settings.png" alt="Settings screen" width="600">
+<img src="screenshots/3-open-settings.png" alt="Open Settings button after the first tap" width="600">
+
+**Settings**, with TRAINING switched on (no picture folder chosen yet, so Done waits)
+
+<img src="screenshots/4-settings.png" alt="Settings screen with pause, TRAINING and Picture time" width="600">
 
 - **TALK**: a calm, empty screen with a TALK button at the top. Looking around is safe.
   If switched on, a purple **🖼️ TRAINING** button sits top right: the person chooses
@@ -76,7 +81,8 @@ about 2 seconds "taps" it. The app only gives big, calm buttons.
 
 1. Install **Swift Playgrounds** (App Store, free).
 2. Download [`ipad-app/YES NO.swiftpm.zip`](ipad-app/) and copy it to the iPad. Tap it in the
-   Files app, then tap the folder to open it in Swift Playgrounds, and press ▶ Run.
+   Files app, then tap the **whole `YES NO` folder** to open it in Swift Playgrounds (do not
+   copy single files out of it), and press ▶ Run.
 3. Set up Eye Tracking, Dwell and Guided Access: see
    [`ipad-app/SET-UP-IPAD.html`](ipad-app/SET-UP-IPAD.html) (about 15 minutes).
 
