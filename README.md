@@ -63,9 +63,10 @@ Real screenshots from an iPad (simulator), iPad turned sideways:
 - **Settings** (small grey button on TALK): tap it, then tap the big blue **Open Settings** that
   appears at the bottom left for 5 seconds. Two taps in two places, so a resting look cannot open it:
   - pause between answers, 0–10 seconds (default 3);
-  - **TRAINING button** on/off, and a folder of pictures the person likes (chosen once).
+  - **TRAINING button** on/off, and a folder of pictures the person likes (chosen once);
+  - **Picture time** for training, 5–15 seconds (default 10).
 - **Training** (from the TRAINING button): practice with a reward. YES and NO take turns; each
-  choice shows a random picture in that button's place for 15 seconds. Silent, always starts
+  choice shows a random picture in that button's place for 5–15 seconds (Picture time in Settings, default 10). Silent, always starts
   with YES. EXIT always works.
 
 The iPad's own **Eye Tracking** and **Dwell Control** do the eye work: looking at a button for

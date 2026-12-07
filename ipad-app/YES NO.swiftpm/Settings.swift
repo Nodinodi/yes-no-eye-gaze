@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 enum SettingsKey {
     static let answerPause = "answerPause"            // seconds, 0...10
     static let trainingMode = "trainingMode"          // on / off
+    static let pictureTime = "pictureTime"            // seconds, 5...15
     static let trainingFolderName = "trainingFolderName"
     static let trainingFolderBookmark = "trainingFolderBookmark"
 }
@@ -21,13 +22,23 @@ enum AppSettings {
         return min(max(value, pauseRange.lowerBound), pauseRange.upperBound)
     }
 
+    static let defaultPictureTime: Double = 10
+    static let pictureTimeRange: ClosedRange<Double> = 5...15
+
+    /// Training mode: how long each picture stays before YES / NO comes back.
+    static var pictureTime: TimeInterval {
+        let saved = UserDefaults.standard.object(forKey: SettingsKey.pictureTime) as? Double
+        let value = saved ?? defaultPictureTime
+        return min(max(value, pictureTimeRange.lowerBound), pictureTimeRange.upperBound)
+    }
+
     /// TRAINING button switch on the Settings screen.
     static var trainingMode: Bool {
         UserDefaults.standard.bool(forKey: SettingsKey.trainingMode)
     }
 }
 
-// MARK: - Settings screen (for the family, opened by holding the Settings button)
+// MARK: - Settings screen (for the family; opened with two taps: Settings, then Open Settings)
 
 struct SettingsView: View {
     let size: CGSize
@@ -35,6 +46,7 @@ struct SettingsView: View {
 
     @AppStorage(SettingsKey.answerPause) private var answerPause: Double = AppSettings.defaultAnswerPause
     @AppStorage(SettingsKey.trainingMode) private var trainingMode = false
+    @AppStorage(SettingsKey.pictureTime) private var pictureTime: Double = AppSettings.defaultPictureTime
     @AppStorage(SettingsKey.trainingFolderName) private var folderName = ""
     @AppStorage(SettingsKey.trainingFolderBookmark) private var folderBookmark = Data()
     @State private var pickingFolder = false
@@ -148,7 +160,7 @@ struct SettingsView: View {
                     Text("🖼️ TRAINING button")
                         .font(.system(size: 3.8 * u, weight: .bold))
                         .foregroundColor(.white)
-                    Text(trainingMode ? "On: shown on the TALK screen (pictures for 15 seconds, no sound)" : "Off: hidden")
+                    Text(trainingMode ? "On: shown on the TALK screen (no sound)" : "Off: hidden")
                         .font(.system(size: 2.6 * u))
                         .foregroundColor(hintGrey)
                 }
@@ -183,12 +195,46 @@ struct SettingsView: View {
                         .font(.system(size: 2.8 * u, weight: .bold))
                         .foregroundColor(.orange)
                 }
+
+                Divider().background(control)
+                pictureTimeRow
             }
         }
         .padding(.horizontal, 4 * u)
         .padding(.vertical, 3 * u)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 3 * u).fill(card))
+    }
+
+    // MARK: Picture time (training only)
+
+    private var pictureTimeRow: some View {
+        VStack(alignment: .leading, spacing: 1.5 * u) {
+            Text("Picture time")
+                .font(.system(size: 3.8 * u, weight: .bold))
+                .foregroundColor(.white)
+            Text("How long each picture stays before it changes back (5 to 15 sec)")
+                .font(.system(size: 2.6 * u))
+                .foregroundColor(hintGrey)
+
+            HStack(spacing: 2 * u) {
+                roundButton("−", label: "Shorter picture time") { changePictureTime(by: -1) }
+                Slider(value: $pictureTime, in: AppSettings.pictureTimeRange, step: 1)
+                    .tint(talkBlue)
+                    .accessibilityLabel("Picture time")
+                roundButton("+", label: "Longer picture time") { changePictureTime(by: 1) }
+                Text("\(Int(pictureTime)) sec")
+                    .font(.system(size: 4.5 * u, weight: .heavy))
+                    .foregroundColor(.white)
+                    .frame(minWidth: 14 * u, alignment: .trailing)
+                    .accessibilityIdentifier("pictureTimeValue")
+            }
+        }
+    }
+
+    private func changePictureTime(by step: Double) {
+        let next = pictureTime + step
+        pictureTime = min(max(next, AppSettings.pictureTimeRange.lowerBound), AppSettings.pictureTimeRange.upperBound)
     }
 
     /// Remember the chosen folder so the app can open it again later (after a restart too).

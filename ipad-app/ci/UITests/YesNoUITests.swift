@@ -81,6 +81,16 @@ final class YesNoUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Choose folder"].waitForExistence(timeout: 3), "Training mode shows Choose folder")
         XCTAssertFalse(app.buttons["Done"].isEnabled, "Done is blocked: Training on but no folder with pictures")
         shot("settings-3-training-on-no-folder")
+
+        // Picture time: shown with Training on, 10 s by default, + makes it longer.
+        let pictureTime = app.staticTexts["pictureTimeValue"]
+        XCTAssertTrue(pictureTime.waitForExistence(timeout: 3), "Picture time shown when Training is on")
+        XCTAssertEqual(pictureTime.label, "10 sec", "Picture time starts at 10 s")
+        app.buttons["Longer picture time"].tap()
+        XCTAssertEqual(pictureTime.label, "11 sec", "+ makes the picture time longer")
+        app.buttons["Shorter picture time"].tap()
+        XCTAssertEqual(pictureTime.label, "10 sec", "− makes it shorter again")
+        shot("settings-4-picture-time")
         app.switches.firstMatch.tap() // back to off for the other tests
         XCTAssertTrue(app.buttons["Done"].isEnabled, "Done works again with Training off")
 

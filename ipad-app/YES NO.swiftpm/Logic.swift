@@ -11,7 +11,8 @@ enum Timing {
     static var answerLock: TimeInterval { AppSettings.answerPause }
     static let idle: TimeInterval = 60          // YES/NO with no choice for this long goes back to TALK
     static let idleReturnLock: TimeInterval = 5 // after that, TALK waits this long
-    static let pictureTime: TimeInterval = 15   // Training mode: a picture stays this long
+    /// Training mode: a picture stays this long (5-15 s, set on the Settings screen).
+    static var pictureTime: TimeInterval { AppSettings.pictureTime }
 }
 
 struct AnswerChoice: Identifiable {
@@ -43,7 +44,7 @@ final class Controller: ObservableObject {
     @Published private(set) var highlight: String? = nil
     @Published private(set) var locked = false
 
-    // Training mode: YES and NO take turns; each choice shows a picture for 15 s. Silent.
+    // Training mode: YES and NO take turns; each choice shows a picture for 5-15 s (Settings). Silent.
     @Published private(set) var training = false
     @Published private(set) var trainingTurn = answerChoices[0].id   // always starts with YES
     @Published private(set) var picture: TrainingPicture? = nil
