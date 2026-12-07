@@ -93,34 +93,57 @@ struct ContentView: View {
 
             Spacer(minLength: 0)
 
-            HStack {
+            HStack(alignment: .bottom) {
+                if controller.settingsAsked {
+                    openSettingsButton(u: u)
+                }
                 Spacer()
                 settingsButton(u: u)
             }
+            .padding(.leading, 2 * u)
             .padding(.trailing, 2 * u)
             .padding(.bottom, 2 * u)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    /// Small grey Settings button, bottom-right, far from TALK.
-    /// It opens only when held for 1 second: a Dwell look makes a short tap, so the eyes cannot open it.
+    /// Small grey Settings button, bottom-right, far from TALK. A normal button (eyes or finger):
+    /// it only shows "Open Settings" at the bottom LEFT, which must be tapped within 5 seconds.
     private func settingsButton(u: CGFloat) -> some View {
-        HStack(spacing: 1.2 * u) {
-            Text("⚙️").font(.system(size: 4 * u))
-            Text("Settings")
-                .font(.system(size: 3 * u, weight: .bold))
-                .foregroundColor(Color(red: 0.75, green: 0.77, blue: 0.81))
+        Button(action: { controller.askSettings() }) {
+            HStack(spacing: 1.2 * u) {
+                Text("⚙️").font(.system(size: 4 * u))
+                Text("Settings")
+                    .font(.system(size: 3 * u, weight: .bold))
+                    .foregroundColor(Color(red: 0.75, green: 0.77, blue: 0.81))
+            }
+            .padding(.horizontal, 2.5 * u)
+            .frame(height: 7 * u)
+            .background(Capsule().fill(settingsGrey))
+            .contentShape(Capsule())
         }
-        .padding(.horizontal, 2.5 * u)
-        .frame(height: 7 * u)
-        .background(Capsule().fill(settingsGrey))
-        .contentShape(Capsule())
-        .onLongPressGesture(minimumDuration: 1) { controller.openSettings() }
-        .accessibilityElement(children: .ignore)
+        .buttonStyle(.plain)
         .accessibilityLabel("Settings")
-        .accessibilityHint("Hold for one second to open")
-        .accessibilityAddTraits(.isButton)
+    }
+
+    /// Step 2, bottom-left: shown for 5 seconds after Settings is tapped.
+    private func openSettingsButton(u: CGFloat) -> some View {
+        Button(action: { controller.openSettings() }) {
+            VStack(spacing: 0.6 * u) {
+                Text("⚙️ Open Settings")
+                    .font(.system(size: 4 * u, weight: .heavy))
+                    .foregroundColor(.white)
+                Text("tap here to open")
+                    .font(.system(size: 2.6 * u, weight: .semibold))
+                    .foregroundColor(.white.opacity(0.8))
+            }
+            .padding(.horizontal, 4 * u)
+            .frame(height: 12 * u)
+            .background(Capsule().fill(talkBlue))
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Open Settings")
     }
 
     // MARK: YES / NO screen: answers from the top, EXIT strip at the bottom

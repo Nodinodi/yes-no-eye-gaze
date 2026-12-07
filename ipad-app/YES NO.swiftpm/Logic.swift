@@ -48,6 +48,11 @@ final class Controller: ObservableObject {
     @Published private(set) var trainingTurn = answerChoices[0].id   // always starts with YES
     @Published private(set) var picture: TrainingPicture? = nil
 
+    /// Settings opens in two taps in two different places (works with eyes and fingers;
+    /// a resting gaze cannot do it): Settings → "Open Settings" appears for 5 s → tap it.
+    @Published private(set) var settingsAsked = false
+    private var settingsAskWork: DispatchWorkItem?
+
     private let speaker = Speaker()
     private let deck = PictureDeck()
     private var pictureWork: DispatchWorkItem?
@@ -77,6 +82,7 @@ final class Controller: ObservableObject {
             default:
                 return
             }
+            cancelSettingsAsk()
             screen = .answer
             trainingTurn = answerChoices[0].id
             lock(for: Timing.entryLock, then: nil)
@@ -96,10 +102,27 @@ final class Controller: ObservableObject {
         restartIdle()
     }
 
-    /// Settings opens only from the TALK screen, and only when the family holds the Settings button.
-    func openSettings() {
+    /// Step 1: the Settings button was tapped. "Open Settings" shows for 5 seconds.
+    func askSettings() {
         guard screen == .home else { return }
+        settingsAsked = true
+        settingsAskWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.settingsAsked = false }
+        settingsAskWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5, execute: work)
+    }
+
+    /// Step 2: "Open Settings" was tapped in time.
+    func openSettings() {
+        guard screen == .home, settingsAsked else { return }
+        cancelSettingsAsk()
         screen = .settings
+    }
+
+    private func cancelSettingsAsk() {
+        settingsAskWork?.cancel()
+        settingsAskWork = nil
+        settingsAsked = false
     }
 
     func closeSettings() {

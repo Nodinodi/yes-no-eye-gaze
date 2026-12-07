@@ -60,7 +60,8 @@ Real screenshots from an iPad (simulator), iPad turned sideways:
 - **YES / NO**: two big buttons (green YES 😊, red NO ☹️) and an EXIT strip at the bottom.
   The iPad says "Yes" or "No". After an answer it waits a few seconds, so one long look
   cannot answer twice. EXIT always works.
-- **Settings** (small grey button on TALK, **touch and hold 1 second**, so the eyes cannot open it):
+- **Settings** (small grey button on TALK): tap it, then tap the big blue **Open Settings** that
+  appears at the bottom left for 5 seconds. Two taps in two places, so a resting look cannot open it:
   - pause between answers, 0–10 seconds (default 3);
   - **TRAINING button** on/off, and a folder of pictures the person likes (chosen once).
 - **Training** (from the TRAINING button): practice with a reward. YES and NO take turns; each

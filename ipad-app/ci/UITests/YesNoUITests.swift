@@ -52,21 +52,29 @@ final class YesNoUITests: XCTestCase {
         walkThrough(orientation: .portrait, tag: "portrait")
     }
 
-    func testSettingsOpensOnlyWhenHeld() {
+    func testSettingsOpensWithTwoTaps() {
         XCUIDevice.shared.orientation = .landscapeLeft
         let app = XCUIApplication()
         app.launch()
         let settings = app.buttons["Settings"]
         XCTAssertTrue(settings.waitForExistence(timeout: 15), "Settings button on the TALK screen")
         XCTAssertFalse(app.buttons["Training"].exists, "TRAINING button is hidden until the family switches it on")
+        XCTAssertFalse(app.buttons["Open Settings"].exists, "no Open Settings before Settings is tapped")
         shot("settings-1-talk-with-settings")
 
+        // Step 1 shows "Open Settings"; left alone it disappears after 5 s.
         settings.tap()
-        sleep(1)
-        XCTAssertFalse(app.buttons["Done"].exists, "a short tap (like a Dwell look) does not open Settings")
+        XCTAssertTrue(app.buttons["Open Settings"].waitForExistence(timeout: 2), "tap shows Open Settings")
+        XCTAssertFalse(app.buttons["Done"].exists, "one tap alone does not open Settings")
+        shot("settings-1b-open-settings-shown")
+        sleep(6)
+        XCTAssertFalse(app.buttons["Open Settings"].exists, "Open Settings goes away after 5 s")
 
-        settings.press(forDuration: 1.5)
-        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 3), "holding opens Settings")
+        // Two taps in two places open it.
+        settings.tap()
+        XCTAssertTrue(app.buttons["Open Settings"].waitForExistence(timeout: 2))
+        app.buttons["Open Settings"].tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 3), "second tap opens Settings")
         shot("settings-2-screen")
 
         app.switches.firstMatch.tap()
